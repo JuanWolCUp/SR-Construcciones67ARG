@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>SR Construcciones — Servicios</title>
+<meta name="description" content="SR Construcciones: casas llave en mano, reformas, ampliaciones y demoliciones en Zona Norte, Buenos Aires. Pedí tu presupuesto." />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f8fb;
+  --card:#ffffff;
+  --muted:#6b7280;
+  --accent-1:#ff9800;
+  --accent-2:#f57c00;
+  --text:#07101a;
+  --radius:14px;
+  --max-width:1200px;
+  --banner-height:340px;
+  --wa:5491134040539;
+  --glass: rgba(255,255,255,0.92);
+  --shadow-1: 0 8px 24px rgba(11,18,32,0.06);
+  --shadow-2: 0 18px 50px rgba(11,18,32,0.08);
+}
+
+/* Reset y base */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Arial;
+  background:var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  display:flex;
+  justify-content:center;
+  padding:28px 16px;
+  line-height:1.45;
+}
+
+/* Contenedor principal */
+.site{
+  width:100%;
+  max-width:var(--max-width);
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+
+/* Topbar */
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  background:var(--glass);
+  padding:10px 14px;
+  border-radius:12px;
+  border:1px solid rgba(7,16,26,0.04);
+  box-shadow:var(--shadow-1);
+  position:sticky;
+  top:12px;
+  z-index:90;
+}
+.brand{display:flex;gap:12px;align-items:center;}
+.brand img{ width:56px; height:56px; object-fit:contain; border-radius:10px; background:#fff; padding:6px; }
+.brand .name{ font-weight:800; font-size:16px; }
+.brand .tag{ font-size:12px; color:var(--muted); }
+.topnav{ display:flex; gap:8px; align-items:center; }
+.topnav a{ text-decoration:none; color:var(--text); font-weight:600; font-size:14px; padding:8px 10px; border-radius:10px; }
+.topnav a:hover{ background:rgba(255,152,0,0.08); }
+
+/* Banner */
+.banner{
+  position:relative;
+  border-radius:16px;
+  overflow:hidden;
+  height:var(--banner-height);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid rgba(7,16,26,0.04);
+  box-shadow:var(--shadow-2);
+  background:#e9eef6;
+}
+.banner img.bg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  user-select:none;
+  -webkit-user-drag:none;
+  pointer-events:none;
+  transform-origin:center;
+  filter: saturate(.95) contrast(.98);
+}
+.logo-center{ position:relative; z-index:3; display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center; padding:6px 12px; }
+.logo-frame{ display:inline-grid; place-items:center; padding:12px; border-radius:20px; background:var(--glass); box-shadow: 0 12px 40px rgba(255,152,0,0.06); border:1px solid rgba(7,16,26,0.04); transition: transform .22s ease; }
+.logo-frame:hover{ transform: translateY(-6px) scale(1.02); }
+.logo{ width:320px; max-width:86%; height:auto; display:block; object-fit:contain; }
+.brand-title{ margin:0; font-weight:800; color:var(--text); font-size:18px; }
+.brand-sub{ margin:0; color:var(--muted); font-size:13px; }
+
+/* Controls */
+.controls{ display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+.search{ display:flex; gap:8px; align-items:center; background:#fff; padding:8px 10px; border-radius:12px; border:1px solid rgba(7,16,26,0.04); box-shadow:var(--shadow-1); }
+.search input{ border:0; outline:none; font-size:14px; width:220px; background:transparent; color:var(--text); }
+
+/* Layout principal */
+.main{ display:grid; grid-template-columns: 1fr 360px; gap:20px; align-items:start; }
+.card{ background:var(--card); border-radius:12px; padding:16px; border:1px solid rgba(7,16,26,0.04); box-shadow:var(--shadow-1); }
+
+/* Catalogo */
+.catalog-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:16px; }
+.product{ border-radius:12px; overflow:hidden; background:linear-gradient(180deg,#fff,#fbfdff); border:1px solid rgba(11,18,32,0.03); transition: transform .18s ease, box-shadow .18s ease; display:flex; flex-direction:column; min-height:340px; }
+.product:hover{ transform:translateY(-8px); box-shadow:0 18px 40px rgba(11,18,32,0.06); }
+.thumb{ height:220px; background:#f3f4f6; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+.thumb img{ width:100%; height:100%; object-fit:cover; display:block; transition: transform .6s cubic-bezier(.2,.9,.3,1); }
+.product:hover .thumb img{ transform: scale(1.06); }
+.info{ padding:12px; display:flex; flex-direction:column; gap:8px; flex:1; }
+.info h4{ margin:0 0 6px 0; font-size:16px; color:var(--text); }
+.info p{ margin:0; color:var(--muted); font-size:14px; }
+.actions{ display:flex; gap:8px; margin-top:auto; align-items:center; justify-content:space-between; }
+.btn{ padding:10px 12px; border-radius:10px; font-weight:700; text-decoration:none; display:inline-block; border:none; cursor:pointer; }
+.btn-primary{ background: linear-gradient(90deg,var(--accent-1),var(--accent-2)); color:#fff; box-shadow: 0 10px 30px rgba(255,152,0,0.12); }
+.btn-outline{ background:transparent; border:1px solid rgba(7,16,26,0.06); color:var(--text); }
+
+/* Aside */
+.aside-section{ display:flex; flex-direction:column; gap:12px; position:sticky; top:110px; }
+.contact-row{ display:flex; gap:8px; align-items:center; }
+
+/* Modal */
+.modal-backdrop{ position:fixed; inset:0; background:rgba(2,6,23,0.5); display:none; align-items:center; justify-content:center; z-index:200; padding:20px; }
+.modal{ width:100%; max-width:920px; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 30px 80px rgba(2,6,23,0.6); transform:translateY(12px); opacity:0; transition: all .22s ease; }
+.modal.show{ transform:translateY(0); opacity:1; }
+.modal-body{ display:flex; gap:18px; padding:18px; flex-wrap:wrap; }
+.modal .thumb{ height:360px; flex:0 0 360px; }
+.modal .thumb img{ width:100%; height:100%; object-fit:cover; border-radius:8px; }
+.modal .info{ flex:1; min-width:220px; }
+.modal h2{ margin:0 0 8px 0; color:var(--accent-2); }
+.modal p{ color:var(--muted); margin:0 0 12px 0; }
+
+footer{ text-align:center; color:var(--muted); font-size:13px; padding:8px 0; }
+
+/* Responsive */
+@media (max-width:980px){
+  .main{ grid-template-columns: 1fr; }
+  .logo{ width:320px; }
+  .banner{ height:300px; }
+  .modal .thumb{ width:100%; height:320px; flex:0 0 auto; }
+}
+@media (max-width:420px){
+  .logo{ width:220px; }
+  .banner{ height:240px; }
+}
+</style>
+</head>
+<body>
+<div class="site" role="document">
+
+  <!-- Topbar -->
+  <header class="topbar" role="banner" aria-label="Barra superior">
+    <div class="brand">
+      <img id="topLogo" src="https://i.ibb.co/mV2JxCSr/logo.png" alt="SR Construcciones logo" loading="lazy">
+      <div>
+        <div class="name">SR Construcciones</div>
+        <div class="tag">Casas llave en mano | Reformas | Ampliaciones</div>
+      </div>
+    </div>
+
+    <nav class="topnav" aria-label="Navegación principal">
+      <a href="#servicios">Servicios</a>
+      <a href="#contacto">Contacto</a>
+      <a href="#presupuesto">Presupuesto</a>
+      <a href="https://www.instagram.com/s.r.construcciones" target="_blank" rel="noopener" title="Ver Instagram">@s.r.construcciones</a>
+    </nav>
+  </header>
+
+  <!-- Banner -->
+  <div class="banner" role="img" aria-label="Banner SR Construcciones">
+    <img class="bg" src="https://i.ibb.co/fVd54S3h/logo.png" alt="Fondo logo SR" loading="lazy">
+    <div class="logo-center" aria-hidden="false">
+      <div class="logo-frame" aria-hidden="true">
+        <img class="logo" src="https://i.ibb.co/mV2JxCSr/logo.png" alt="Logo SR Construcciones" loading="lazy">
+      </div>
+      <div class="brand-title">SR Construcciones</div>
+      <div class="brand-sub">Zona Norte, Buenos Aires</div>
+    </div>
+  </div>
+
+  <!-- Controles: búsqueda y acciones -->
+  <div class="controls">
+    <div class="left" style="display:flex;gap:12px;align-items:center">
+      <div class="search" role="search" aria-label="Buscar servicios">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 21l-4.35-4.35" stroke="#000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="11" r="6" stroke="#000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <input id="searchInput" placeholder="Buscar servicio (ej. reformas)" aria-label="Buscar servicios">
+      </div>
+    </div>
+
+    <div class="right" style="display:flex;gap:8px;align-items:center">
+      <a id="openContact" class="btn btn-outline" href="#contacto" title="Contacto">Contacto</a>
+      <a class="btn btn-primary" href="https://wa.me/5491134040539" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn btn-outline" href="https://www.instagram.com/s.r.construcciones" target="_blank" rel="noopener">Ver IG</a>
+    </div>
+  </div>
+
+  <!-- Contenido principal -->
+  <div class="main">
+
+    <!-- Servicios -->
+    <section class="card" id="servicios" aria-labelledby="servicios-title">
+      <h2 id="servicios-title" style="margin:0 0 12px 0;color:var(--accent-2)">Nuestros Servicios</h2>
+
+      <div id="catalog" class="catalog-grid" role="list">
+
+        <!-- Casa desde cero -->
+        <article class="product" role="listitem" data-id="casa" data-title="Casa desde cero" data-desc="Proyecto completo: diseño, estructura, instalaciones y entrega llave en mano." data-img="https://i.ibb.co/XrRnPLBR/casa.jpg">
+          <div class="thumb"><img src="https://i.ibb.co/XrRnPLBR/casa.jpg" alt="Casa desde cero" loading="lazy"></div>
+          <div class="info">
+            <h4>Casa desde cero</h4>
+            <p>Proyecto completo llave en mano.</p>
+            <div class="actions">
+              <button class="btn btn-outline view-btn">Ver</button>
+              <a class="btn btn-primary quote-btn" href="#presupuesto">Pedí presupuesto</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Reformas -->
+        <article class="product" role="listitem" data-id="reformas" data-title="Reformas" data-desc="Renovaciones interiores y exteriores: cocina, baño, redistribución de ambientes." data-img="https://i.ibb.co/FLPBQXPM/reformas.jpg">
+          <div class="thumb"><img src="https://i.ibb.co/FLPBQXPM/reformas.jpg" alt="Reformas" loading="lazy"></div>
+          <div class="info">
+            <h4>Reformas</h4>
+            <p>Renovaciones interiores y exteriores.</p>
+            <div class="actions">
+              <button class="btn btn-outline view-btn">Ver</button>
+              <a class="btn btn-primary quote-btn" href="#presupuesto">Pedí presupuesto</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Demoliciones -->
+        <article class="product" role="listitem" data-id="demoliciones" data-title="Demoliciones" data-desc="Retiro seguro de estructuras y limpieza de obra." data-img="https://i.ibb.co/6JXtYDKT/demoliciones.jpg">
+          <div class="thumb"><img src="https://i.ibb.co/6JXtYDKT/demoliciones.jpg" alt="Demoliciones" loading="lazy"></div>
+          <div class="info">
+            <h4>Demoliciones</h4>
+            <p>Retiro seguro de estructuras.</p>
+            <div class="actions">
+              <button class="btn btn-outline view-btn">Ver</button>
+              <a class="btn btn-primary quote-btn" href="#presupuesto">Pedí presupuesto</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Electricista profesional -->
+        <article class="product" role="listitem" data-id="electricista" data-title="Electricista profesional" data-desc="Instalaciones eléctricas, tableros, puesta a tierra y reparaciones." data-img="https://i.ibb.co/xt0ZPfK1/electricista.jpg">
+          <div class="thumb"><img src="https://i.ibb.co/xt0ZPfK1/electricista.jpg" alt="Electricista profesional" loading="lazy"></div>
+          <div class="info">
+            <h4>Electricista profesional</h4>
+            <p>Instalaciones y reparaciones eléctricas.</p>
+            <div class="actions">
+              <button class="btn btn-outline view-btn">Ver</button>
+              <a class="btn btn-primary quote-btn" href="#presupuesto">Pedí presupuesto</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Aside: contacto y presupuesto -->
+    <aside class="card aside-section" id="contacto" aria-labelledby="contacto-title">
+      <div>
+        <strong>Contacto</strong>
+        <div style="font-size:13px;color:var(--muted);margin-top:6px">Zona Norte - Buenos Aires</div>
+      </div>
+
+      <div>
+        <strong>Pedí tu presupuesto</strong>
+        <div style="font-size:13px;color:var(--muted);margin-top:6px">Enviá fotos y detalles por WhatsApp</div>
+        <a id="waBtn" class="btn btn-primary" href="https://wa.me/5491134040539" target="_blank" rel="noopener" style="margin-top:8px;display:inline-block">WhatsApp</a>
+        <a class="btn btn-outline" href="tel:+5491134040539" style="margin-top:8px;display:inline-block">Llamar</a>
+      </div>
+
+      <div>
+        <strong>Ver Instagram</strong>
+        <div style="font-size:13px;color:var(--muted);margin-top:6px">@s.r.construcciones</div>
+        <a class="btn btn-outline" href="https://www.instagram.com/s.r.construcciones" target="_blank" rel="noopener" style="margin-top:8px;display:inline-block">Ir a Instagram</a>
+      </div>
+
+      <div>
+        <strong>Estadísticas</strong>
+        <div style="font-size:13px;color:var(--muted);margin-top:6px">25 publicaciones · 416 seguidores · 43 seguidos</div>
+      </div>
+
+      <div>
+        <strong>Buscar rápido</strong>
+        <div style="margin-top:8px">
+          <input id="quickSearch" placeholder="ej. reformas" style="width:100%;padding:10px;border-radius:10px;border:1px solid rgba(7,16,26,0.06)">
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <footer>
+    © <span id="year"></span> SR Construcciones • Todos los derechos reservados
+  </footer>
+</div>
+
+<!-- Modal (vista rápida) -->
+<div id="modalBackdrop" class="modal-backdrop" aria-hidden="true">
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div style="display:flex;justify-content:flex-end;padding:8px 12px;">
+      <button id="modalClose" class="close-btn" style="background:transparent;border:none;font-size:18px;cursor:pointer;color:var(--muted)">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="thumb"><img id="modalImg" src="" alt="" loading="lazy"></div>
+      <div class="info">
+        <h2 id="modalTitle"></h2>
+        <div id="modalDesc" style="margin-bottom:12px;color:var(--muted)"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a id="modalWhats" class="btn btn-primary" href="#" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+          <button id="modalQuote" class="btn btn-outline">Solicitar presupuesto</button>
+          <a id="modalIG" class="btn btn-outline" href="https://www.instagram.com/s.r.construcciones" target="_blank" rel="noopener">Ver IG</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Año en footer
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Elementos modal
+const modalBackdrop = document.getElementById('modalBackdrop');
+const modal = document.getElementById('modal');
+const modalImg = document.getElementById('modalImg');
+const modalTitle = document.getElementById('modalTitle');
+const modalDesc = document.getElementById('modalDesc');
+const modalWhats = document.getElementById('modalWhats');
+const modalClose = document.getElementById('modalClose');
+
+// Abrir modal con datos del servicio
+function openServiceModal(data){
+  modalImg.src = data.img;
+  modalImg.alt = data.title;
+  modalTitle.textContent = data.title;
+  modalDesc.textContent = data.desc;
+  const waNumber = getComputedStyle(document.documentElement).getPropertyValue('--wa').trim();
+  const waText = encodeURIComponent('Hola SR Construcciones, quiero información sobre: ' + data.title);
+  modalWhats.href = 'https://wa.me/' + waNumber + '?text=' + waText;
+  modalBackdrop.style.display = 'flex';
+  setTimeout(()=> modal.classList.add('show'), 10);
+  modalBackdrop.setAttribute('aria-hidden','false');
+  modalClose.focus();
+}
+
+// Cerrar modal
+function closeModal(){
+  modal.classList.remove('show');
+  modalBackdrop.setAttribute('aria-hidden','true');
+  setTimeout(()=> modalBackdrop.style.display = 'none', 220);
+}
+
+modalClose.addEventListener('click', closeModal);
+modalBackdrop.addEventListener('click', (e)=> { if(e.target === modalBackdrop) closeModal(); });
+
+// Delegación: botones "Ver" y "Solicitar presupuesto"
+document.addEventListener('click', function(e){
+  if(e.target.matches('.view-btn')){
+    const product = e.target.closest('.product');
+    const data = {
+      title: product.dataset.title,
+      desc: product.dataset.desc,
+      img: product.dataset.img
+    };
+    openServiceModal(data);
+  }
+  if(e.target.matches('#modalQuote')){
+    const anchor = document.querySelector('#presupuesto');
+    if(anchor){
+      anchor.scrollIntoView({behavior:'smooth', block:'start'});
+    } else {
+      const waNumber = getComputedStyle(document.documentElement).getPropertyValue('--wa').trim();
+      window.open('https://wa.me/' + waNumber + '?text=' + encodeURIComponent('Hola SR Construcciones, quiero solicitar un presupuesto.'), '_blank');
+    }
+  }
+});
+
+// Búsqueda simple (filtra tarjetas por título/descripcion)
+const searchInput = document.getElementById('searchInput');
+const quickSearch = document.getElementById('quickSearch');
+function filterCatalog(term){
+  term = term.trim().toLowerCase();
+  document.querySelectorAll('#catalog .product').forEach(p=>{
+    const title = (p.dataset.title || '').toLowerCase();
+    const desc = (p.dataset.desc || '').toLowerCase();
+    p.style.display = (title.includes(term) || desc.includes(term) || term === '') ? '' : 'none';
+  });
+}
+if(searchInput) searchInput.addEventListener('input', ()=> filterCatalog(searchInput.value));
+if(quickSearch) quickSearch.addEventListener('input', ()=> filterCatalog(quickSearch.value));
+
+// Smooth anchor for presupuesto/contact and topnav links
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click', function(e){
+    const target = document.querySelector(this.getAttribute('href'));
+    if(target){
+      e.preventDefault();
+      target.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+  });
+});
+
+// Accessibility: close modal with Esc
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape' && modalBackdrop.style.display === 'flex') closeModal();
+});
+</script>
+</body>
+</html>
+
